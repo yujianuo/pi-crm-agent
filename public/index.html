@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiCRM Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">PI-POWERED CUSTOMER OPERATIONS</p>
+        <h1>PiCRM Agent</h1>
+        <p class="subtitle">고객 문의 분류 · 긴급도 판단 · 응답 초안 생성</p>
+      </div>
+      <span id="runtime-status" class="status">● Runtime 확인 중</span>
+    </header>
+
+    <section class="grid">
+      <article class="panel input-panel">
+        <h2>문의 입력</h2>
+        <label>고객</label>
+        <select id="customer"></select>
+
+        <label>제품</label>
+        <input id="product" value="Aero Mini Device" />
+
+        <label>고객 문의</label>
+        <textarea id="ticket" rows="10">제품을 구매한 지 일주일도 안 됐는데 충전이 되지 않습니다. 이미 두 번 문의했지만 아직 해결되지 않았어요. 빠르게 처리해 주세요.</textarea>
+
+        <button id="analyze">AI Agent 분석 시작</button>
+        <p id="error" class="error"></p>
+      </article>
+
+      <article class="panel result-panel">
+        <div class="result-header">
+          <h2>Agent 분석 결과</h2>
+          <span id="mode" class="chip">PI</span>
+        </div>
+
+        <div id="empty" class="empty">왼쪽에서 문의를 입력하고 분석을 시작하세요.</div>
+
+        <div id="result" hidden>
+          <div class="score-row">
+            <div>
+              <small>긴급도</small>
+              <strong id="score">0</strong><span>/100</span>
+            </div>
+            <span id="priority" class="priority">LOW</span>
+          </div>
+
+          <div class="cards">
+            <div><small>문의 유형</small><b id="category"></b></div>
+            <div><small>고객 감정</small><b id="sentiment"></b></div>
+            <div><small>추천 부서</small><b id="team"></b></div>
+          </div>
+
+          <h3>근거</h3>
+          <ul id="evidence"></ul>
+
+          <h3>추천 조치</h3>
+          <p id="action"></p>
+
+          <h3>AI 답변 초안</h3>
+          <div class="reply">
+            <p id="reply"></p>
+            <button id="copy" class="secondary">복사</button>
+          </div>
+
+          <h3>CRM MCP 조회 결과</h3>
+          <section class="mcp-proof" aria-label="CRM MCP 조회 결과">
+            <div class="mcp-proof-header">
+              <div>
+                <b id="mcp-server">picrm-crm-server</b>
+                <small id="mcp-transport">stdio transport</small>
+              </div>
+              <span class="verified">VERIFIED DATA</span>
+            </div>
+            <div class="mcp-metrics">
+              <div><small>고객 등급</small><b id="mcp-tier">-</b></div>
+              <div><small>구매 기록</small><b id="mcp-purchases">0건</b></div>
+              <div><small>이전 티켓</small><b id="mcp-tickets">0건</b></div>
+              <div><small>미해결 티켓</small><b id="mcp-open">0건</b></div>
+              <div><small>FAQ 검색</small><b id="mcp-faq">0건</b></div>
+            </div>
+            <div class="mcp-detail-grid">
+              <div>
+                <h4>구매 이력</h4>
+                <ul id="mcp-purchase-list"></ul>
+              </div>
+              <div>
+                <h4>과거 문의 이력</h4>
+                <ul id="mcp-ticket-list"></ul>
+              </div>
+            </div>
+            <div class="tool-calls">
+              <small>실제 호출 MCP Tools</small>
+              <div id="mcp-tools"></div>
+            </div>
+          </section>
+
+          <h3>FAQ 검색 결과</h3>
+          <ul id="faq"></ul>
+
+          <h3>기술 구성 실행 로그</h3>
+          <div id="audit" class="audit"></div>
+
+          <h3>Agent 동작 과정</h3>
+          <ol id="steps"></ol>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

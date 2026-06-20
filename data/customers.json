@@ -1,0 +1,58 @@
+[
+  {
+    "id": "CUST-1001",
+    "name": "김민지",
+    "tier": "vip",
+    "purchases": [
+      {
+        "product": "Aero Mini Device",
+        "purchasedAt": "2026-06-10",
+        "amount": 89000
+      }
+    ],
+    "priorTickets": [
+      {
+        "category": "product_defect",
+        "status": "open",
+        "createdAt": "2026-06-14"
+      },
+      {
+        "category": "product_defect",
+        "status": "open",
+        "createdAt": "2026-06-16"
+      }
+    ]
+  },
+  {
+    "id": "CUST-1002",
+    "name": "이준호",
+    "tier": "gold",
+    "purchases": [
+      {
+        "product": "Aero Pro Device",
+        "purchasedAt": "2026-05-28",
+        "amount": 129000
+      }
+    ],
+    "priorTickets": []
+  },
+  {
+    "id": "CUST-1003",
+    "name": "王佳",
+    "tier": "standard",
+    "purchases": [
+      {
+        "product": "Aero Mini Device",
+        "purchasedAt": "2026-06-02",
+        "amount": 89000
+      }
+    ],
+    "priorTickets": [
+      {
+        "category": "delivery",
+        "status": "resolved",
+        "createdAt": "2026-06-05"
+      }
+    ]
+  }
+]

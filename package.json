@@ -1,0 +1,29 @@
+{
+  "name": "pi-crm-support-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "check": "tsc --noEmit",
+    "mcp": "tsx mcp/crm-server.ts",
+    "mcp:inspect": "npx @modelcontextprotocol/inspector tsx mcp/crm-server.ts",
+    "test:mcp": "tsx scripts/test-mcp.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "latest",
+    "@earendil-works/pi-coding-agent": "latest",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "typebox": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.17.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
